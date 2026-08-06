@@ -45,4 +45,30 @@ describe('validateDidSyntax', () => {
   it('rejects an address containing lowercase l (excluded from base58)', () => {
     expect(validateDidSyntax(`did:solidus:testnet:${VALID_ADDRESS.slice(0, -1)}l`)).toBe(false)
   })
+
+  // Length is bounded by the payload, not by taste: a 20-byte address encodes
+  // to 20-28 base58 chars. SPEC v0.2.0 §4.1 is `20*28base58char`, and §4.3
+  // makes over-28 a MUST reject. This regex allowed up to 40 until 2026-08-06.
+  it('accepts a 28-char address — the ceiling for a 20-byte payload', () => {
+    expect(VALID_ADDRESS).toHaveLength(28)
+    expect(validateDidSyntax(`did:solidus:testnet:${VALID_ADDRESS}`)).toBe(true)
+  })
+
+  it('rejects a 29-char address — 20 bytes cannot encode that long', () => {
+    expect(validateDidSyntax(`did:solidus:testnet:${VALID_ADDRESS}z`)).toBe(false)
+  })
+
+  it('rejects the 32-char shape the spec used to print as an example', () => {
+    // did:solidus:testnet:5dXc8vN3kzGm7p6L9HsQrR2hYfBaT1Wj decoded to 23 bytes
+    // and was published in SPEC v0.1.0 §4.3 until v0.2.0 removed it.
+    expect(validateDidSyntax('did:solidus:testnet:5dXc8vN3kzGm7p6L9HsQrR2hYfBaT1Wj')).toBe(false)
+  })
+
+  it('accepts the shortest possible address (20 chars — an all-zero 20-byte payload)', () => {
+    expect(validateDidSyntax(`did:solidus:testnet:${'1'.repeat(20)}`)).toBe(true)
+  })
+
+  it('rejects a 19-char address', () => {
+    expect(validateDidSyntax(`did:solidus:testnet:${'1'.repeat(19)}`)).toBe(false)
+  })
 })

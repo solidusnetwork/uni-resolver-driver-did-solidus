@@ -4,7 +4,7 @@ A [DIF Universal Resolver](https://github.com/decentralized-identity/universal-r
 **`did:solidus`** DID method.
 
 `did:solidus` is registered in the [W3C DID Method Registry](https://www.w3.org/TR/did-extensions-methods/)
-([spec](https://github.com/solidusnetwork/did-solidus-spec/blob/v0.1.0/SPEC.md)).
+([spec](https://github.com/solidusnetwork/did-solidus-spec/blob/v0.2.0/SPEC.md)).
 
 DID resolution is a **public read**: this driver needs no API key, no account, and no private key.
 
@@ -14,6 +14,11 @@ DID resolution is a **public read**: this driver needs no API key, no account, a
 docker run --rm -p 8080:8080 ghcr.io/solidusnetwork/uni-resolver-driver-did-solidus:0.1.0
 curl http://localhost:8080/1.0/identifiers/did:solidus:testnet:2FDp7gH5qyb66jjsXAbFQYwLygqQ
 ```
+
+⚠ `0.1.0` is the only published image and it predates the identifier length bound below: it
+accepts identifiers up to 40 characters, where SPEC v0.2.0 §4.1 caps them at 28. Source is at
+`0.1.1`; run from source (`npm install && npm test && npm run build && npm start`) if you need the
+stricter check today.
 
 ## Configuration
 
