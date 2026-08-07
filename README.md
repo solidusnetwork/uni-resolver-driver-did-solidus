@@ -11,14 +11,13 @@ DID resolution is a **public read**: this driver needs no API key, no account, a
 ## Run
 
 ```bash
-docker run --rm -p 8080:8080 ghcr.io/solidusnetwork/uni-resolver-driver-did-solidus:0.1.0
+docker run --rm -p 8080:8080 ghcr.io/solidusnetwork/uni-resolver-driver-did-solidus:0.1.1
 curl http://localhost:8080/1.0/identifiers/did:solidus:testnet:2FDp7gH5qyb66jjsXAbFQYwLygqQ
 ```
 
-⚠ `0.1.0` is the only published image and it predates the identifier length bound below: it
-accepts identifiers up to 40 characters, where SPEC v0.2.0 §4.1 caps them at 28. Source is at
-`0.1.1`; run from source (`npm install && npm test && npm run build && npm start`) if you need the
-stricter check today.
+`0.1.1` enforces the SPEC v0.2.0 identifier bound (`20*28base58char`). `0.1.0` accepted up to 40
+characters and answers `notFound` where `0.1.1` answers `invalidDid` — a meaningful difference,
+since "no such DID" implies the identifier could have existed.
 
 ## Configuration
 
